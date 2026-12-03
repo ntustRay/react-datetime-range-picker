@@ -302,6 +302,7 @@ export function CalendarView(props: CalendarViewProps): React.JSX.Element {
     >
       <div className="dtrp-calendar-navigation">
         <button
+          className="mc-button"
           type="button"
           aria-label={previousNavigationLabel}
           data-testid={getTestId(
@@ -323,6 +324,7 @@ export function CalendarView(props: CalendarViewProps): React.JSX.Element {
               {headerOrder.map((segment) =>
                 segment === "year" ? (
                   <button
+                    className="mc-button"
                     key="year"
                     type="button"
                     aria-label={`${props.localeText.chooseYearLabel}: ${yearLabel}`}
@@ -335,6 +337,7 @@ export function CalendarView(props: CalendarViewProps): React.JSX.Element {
                   </button>
                 ) : (
                   <button
+                    className="mc-button"
                     key="month"
                     type="button"
                     aria-label={`${props.localeText.chooseMonthLabel}: ${monthName}`}
@@ -357,6 +360,7 @@ export function CalendarView(props: CalendarViewProps): React.JSX.Element {
           ) : null}
         </div>
         <button
+          className="mc-button"
           type="button"
           aria-label={nextNavigationLabel}
           data-testid={getTestId(
