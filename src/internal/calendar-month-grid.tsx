@@ -104,6 +104,7 @@ export function CalendarMonthGrid(
 
               return (
                 <button
+                  className="mc-button"
                   key={`${day.year}-${day.month}-${day.day}`}
                   type="button"
                   role="gridcell"

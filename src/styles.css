@@ -1,4 +1,10 @@
+@import "micro-cues/ui.css";
+
 .dtrp-root {
+  --mc-surface: var(--dtrp-surface);
+  --mc-text: var(--dtrp-text);
+  --mc-border: var(--dtrp-border);
+  --mc-radius: 0.5rem;
   --dtrp-font-family: "Aptos", "Segoe UI Variable", "Segoe UI", sans-serif;
   --dtrp-font-size: 0.875rem;
   --dtrp-space: 1rem;
@@ -52,21 +58,11 @@
 .dtrp-root button,
 .dtrp-root input,
 .dtrp-root select {
-  font: inherit;
-}
-
-.dtrp-root button,
-.dtrp-root input,
-.dtrp-root select {
   min-height: 2.5rem;
-  border: 1px solid var(--dtrp-border);
-  border-radius: 0.5rem;
-  background: var(--dtrp-surface);
-  color: var(--dtrp-text);
+  line-height: inherit;
 }
 
 .dtrp-root button {
-  cursor: pointer;
   padding: 0.5rem 0.75rem;
 }
 .dtrp-root button:hover:not(:disabled) {

@@ -71,6 +71,7 @@
     "react-dom": "^18.0.0 || ^19.0.0"
   },
   "devDependencies": {
+    "micro-cues": "https://codeload.github.com/ntustRay/micro-cues/tar.gz/6d575eb84a3906937a28043d9d2769fafa519b00",
     "@eslint/js": "^9.39.5",
     "@playwright/test": "^1.62.1",
     "@testing-library/react": "^16.3.2",

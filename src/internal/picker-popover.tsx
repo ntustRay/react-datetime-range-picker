@@ -123,6 +123,7 @@ export function PickerPopover(props: PickerPopoverProps): React.JSX.Element {
         >
           {configuration.presets.map((preset) => (
             <button
+              className="mc-button"
               key={preset.id}
               type="button"
               data-testid={getTestId(
@@ -153,7 +154,7 @@ export function PickerPopover(props: PickerPopoverProps): React.JSX.Element {
       <div className="dtrp-footer">
         {configuration.clearable ? (
           <button
-            className="dtrp-reset"
+            className="mc-button dtrp-reset"
             type="button"
             data-testid={getTestId(
               configuration.testIds.reset ?? configuration.testIds.clear,
@@ -182,6 +183,7 @@ export function PickerPopover(props: PickerPopoverProps): React.JSX.Element {
             {configuration.localeText.hourCycleLabel}
           </span>
           <select
+            className="mc-field"
             value={configuration.hourCycle}
             disabled={!isUnitVisible("hour", configuration.precision)}
             data-testid={getTestId(
@@ -208,6 +210,7 @@ export function PickerPopover(props: PickerPopoverProps): React.JSX.Element {
               {configuration.localeText.timezoneLabel}
             </span>
             <select
+              className="mc-field"
               data-testid={getTestId(
                 configuration.testIds.timezone,
                 "dtrp-timezone",
@@ -241,6 +244,7 @@ export function PickerPopover(props: PickerPopoverProps): React.JSX.Element {
           <span />
         )}
         <button
+          className="mc-button"
           type="button"
           data-testid={getTestId(configuration.testIds.cancel, "dtrp-cancel")}
           onClick={props.onCancel}
@@ -249,7 +253,7 @@ export function PickerPopover(props: PickerPopoverProps): React.JSX.Element {
         </button>
         {props.activeTarget === "start" ? (
           <button
-            className="dtrp-primary-action"
+            className="mc-button dtrp-primary-action"
             type="button"
             data-testid={getTestId(configuration.testIds.next, "dtrp-next")}
             disabled={!canContinue}
@@ -259,7 +263,7 @@ export function PickerPopover(props: PickerPopoverProps): React.JSX.Element {
           </button>
         ) : (
           <button
-            className="dtrp-primary-action"
+            className="mc-button dtrp-primary-action"
             type="button"
             data-testid={getTestId(configuration.testIds.apply, "dtrp-apply")}
             disabled={props.draft.validation.status !== "complete"}

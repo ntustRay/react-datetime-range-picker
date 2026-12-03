@@ -180,6 +180,7 @@ function TimeColumn(props: TimeColumnProps): React.JSX.Element {
         >
           {props.options.map((option) => (
             <button
+              className="mc-button"
               key={option.value}
               type="button"
               role="option"
@@ -344,6 +345,7 @@ export function TimeColumnPicker(
             ? props.localeText.startOffsetLabel
             : props.localeText.endOffsetLabel}
           <select
+            className="mc-field"
             value=""
             onChange={(event) =>
               props.draft.chooseOffset(

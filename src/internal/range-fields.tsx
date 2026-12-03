@@ -56,7 +56,7 @@ function RangeInput(input: RangeInputProps): React.JSX.Element {
   return (
     <input
       ref={input.inputRef}
-      className="dtrp-range-input"
+      className="mc-field dtrp-range-input"
       aria-label={label}
       aria-controls={input.props.dialogId}
       aria-expanded={
@@ -112,7 +112,7 @@ export function RangeFields(props: RangeFieldsProps): React.JSX.Element {
       />
       <button
         type="button"
-        className="dtrp-calendar-button"
+        className="mc-button dtrp-calendar-button"
         aria-label={props.localeText.calendarButtonLabel}
         aria-haspopup="dialog"
         aria-expanded={props.isOpen}

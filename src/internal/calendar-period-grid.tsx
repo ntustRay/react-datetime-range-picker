@@ -113,6 +113,7 @@ export function CalendarPeriodGrid(
               const index = rowIndex * props.columns + columnIndex;
               return (
                 <button
+                  className="mc-button"
                   key={option.value}
                   ref={(element) => {
                     buttonRefs.current[index] = element;
