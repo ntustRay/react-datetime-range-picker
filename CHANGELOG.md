@@ -11,6 +11,10 @@ and known limitations from the pre-release audit.
 
 ## Unreleased
 
+## 0.2.3 - 2026-12-03
+
+- Use shared button, input and dialog styles across the calendar, time selector and range fields.
+
 ## 0.2.2 - 2026-10-30
 
 ### Fixed
