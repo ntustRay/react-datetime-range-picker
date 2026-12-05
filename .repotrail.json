@@ -1,0 +1,15 @@
+{
+  "publishWorkflow": true,
+  "annotations": [
+    {
+      "from": "src",
+      "to": "src/internal",
+      "kind": "call",
+      "label": "將元件輸入交給 draft controller",
+      "evidence": {
+        "path": "src/date-time-range-picker.tsx",
+        "fragment": "const draft = useDateTimeRangeDraft({"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "entrypoints": [
+    {
+      "path": "src/index.ts",
+      "purpose": "元件、型別、工具的公開入口"
+    },
+    {
+      "path": "src/date-time-range-picker.tsx",
+      "purpose": "控制式選擇器與 Apply / Cancel"
+    },
+    {
+      "path": "src/internal/use-date-time-range-draft.ts",
+      "purpose": "輸入事件、draft transition 與對外通知"
+    },
+    {
+      "path": "src/internal/timezone.ts",
+      "purpose": "時區、DST 與在地時間換算"
+    },
+    {
+      "path": "agents/architecture/README.md",
+      "purpose": "專案架構、主要流程與修改入口"
+    }
+  ],
+  "commands": {
+    "check": "npm run check",
+    "test": "npm test",
+    "e2e": "npm run test:e2e",
+    "visual": "npm run test:visual"
+  }
+}

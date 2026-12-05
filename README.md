@@ -177,3 +177,7 @@ That is the supported public contact channel for this package.
 ## License
 
 [MIT](LICENSE)
+
+## 開發導覽
+
+[專案架構與程式流程](agents/architecture/README.md) · [Agent 開發規則](AGENTS.md) · [專案待辦](TODO.md)

@@ -54,3 +54,9 @@ future UI work has durable before-and-after evidence.
 - Preserve protected branches, immutable version tags, the `npm` environment,
   and Trusted Publishing. Follow publication authority in the active task;
   do not infer it from this file.
+
+## 專案架構
+
+[專案架構與程式流程](agents/architecture/README.md) · [看板入口與驗證指令](project.json) · [待辦](TODO.md)
+
+修改跨模組流程後，使用已啟用 RepoTrail 的 CodeGraph 執行 `codegraph sync`，核對來源位置及 `.repotrail/workflow.json`。首次索引使用 `codegraph init --yes --local-only`。
