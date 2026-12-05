@@ -1,0 +1,246 @@
+{
+  "schema": "repotrail/workflow-v1",
+  "snapshotId": "6a17e04e2436b9ec6ed3dc5558739cbac50a069e942d3d79cd7eec9672ed2f7d",
+  "partial": false,
+  "totals": {
+    "modules": 12,
+    "connections": 17,
+    "annotations": 1
+  },
+  "modules": [
+    {
+      "id": ".",
+      "label": "根目錄"
+    },
+    {
+      "id": ".github",
+      "label": ".github"
+    },
+    {
+      "id": "demo",
+      "label": "demo"
+    },
+    {
+      "id": "e2e",
+      "label": "e2e"
+    },
+    {
+      "id": "fixtures",
+      "label": "fixtures"
+    },
+    {
+      "id": "fixtures/react18",
+      "label": "dtrp-react18-fixture"
+    },
+    {
+      "id": "fixtures/react19",
+      "label": "dtrp-react19-fixture"
+    },
+    {
+      "id": "scripts",
+      "label": "scripts"
+    },
+    {
+      "id": "src",
+      "label": "src"
+    },
+    {
+      "id": "src/internal",
+      "label": "src/internal"
+    },
+    {
+      "id": "test",
+      "label": "test"
+    },
+    {
+      "id": "visual",
+      "label": "visual"
+    }
+  ],
+  "connections": [
+    {
+      "from": "src/internal",
+      "to": "src",
+      "kind": "imports",
+      "count": 87,
+      "evidence": {
+        "path": "src/internal/calendar-month-grid.tsx",
+        "line": 2
+      }
+    },
+    {
+      "from": "test",
+      "to": "src/internal",
+      "kind": "calls",
+      "count": 59,
+      "evidence": {
+        "path": "test/date-time-range-draft.test.ts",
+        "line": 18
+      }
+    },
+    {
+      "from": "test",
+      "to": "src",
+      "kind": "imports",
+      "count": 34,
+      "evidence": {
+        "path": "test/calendar.test.tsx",
+        "line": 5
+      }
+    },
+    {
+      "from": "src",
+      "to": "src/internal",
+      "kind": "imports",
+      "count": 18,
+      "evidence": {
+        "path": "src/date-time-range-picker.tsx",
+        "line": 3
+      }
+    },
+    {
+      "from": "demo",
+      "to": "src",
+      "kind": "imports",
+      "count": 13,
+      "evidence": {
+        "path": "demo/locale-text.ts",
+        "line": 1
+      }
+    },
+    {
+      "from": "test",
+      "to": "src/internal",
+      "kind": "imports",
+      "count": 11,
+      "evidence": {
+        "path": "test/date-time-range-draft.test.ts",
+        "line": 3
+      }
+    },
+    {
+      "from": "src",
+      "to": "src/internal",
+      "kind": "calls",
+      "count": 5,
+      "evidence": {
+        "path": "src/date-time-range-picker.tsx",
+        "line": 41
+      }
+    },
+    {
+      "from": "test",
+      "to": "src",
+      "kind": "calls",
+      "count": 5,
+      "evidence": {
+        "path": "test/calendar.test.tsx",
+        "line": 13
+      }
+    },
+    {
+      "from": "fixtures/react19",
+      "to": "src",
+      "kind": "imports",
+      "count": 4,
+      "evidence": {
+        "path": "fixtures/react19/src/main.tsx",
+        "line": 2
+      }
+    },
+    {
+      "from": "demo",
+      "to": "src",
+      "kind": "calls",
+      "count": 3,
+      "evidence": {
+        "path": "demo/main.tsx",
+        "line": 148
+      }
+    },
+    {
+      "from": "fixtures/react18",
+      "to": "src",
+      "kind": "imports",
+      "count": 3,
+      "evidence": {
+        "path": "fixtures/react18/src/main.tsx",
+        "line": 2
+      }
+    },
+    {
+      "from": "fixtures",
+      "to": "src",
+      "kind": "imports",
+      "count": 2,
+      "evidence": {
+        "path": "fixtures/ssr-smoke.mjs",
+        "line": 4
+      }
+    },
+    {
+      "from": "src/internal",
+      "to": "src",
+      "kind": "calls",
+      "count": 2,
+      "evidence": {
+        "path": "src/internal/locale-text.ts",
+        "line": 36
+      }
+    },
+    {
+      "from": "fixtures/react18",
+      "to": "src",
+      "kind": "calls",
+      "count": 1,
+      "evidence": {
+        "path": "fixtures/react18/src/main.tsx",
+        "line": 13
+      }
+    },
+    {
+      "from": "fixtures/react19",
+      "to": "src",
+      "kind": "calls",
+      "count": 1,
+      "evidence": {
+        "path": "fixtures/react19/src/main.tsx",
+        "line": 13
+      }
+    },
+    {
+      "from": "fixtures/react19",
+      "to": "src/internal",
+      "kind": "calls",
+      "count": 1,
+      "evidence": {
+        "path": "fixtures/react19/src/utility.ts",
+        "line": 4
+      }
+    },
+    {
+      "from": "fixtures/react19",
+      "to": "src/internal",
+      "kind": "imports",
+      "count": 1,
+      "evidence": {
+        "path": "fixtures/react19/src/utility.ts",
+        "line": 1
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "from": "src",
+      "to": "src/internal",
+      "label": "將元件輸入交給 draft controller",
+      "kind": "call",
+      "state": "current",
+      "reason": "verified",
+      "evidence": {
+        "path": "src/date-time-range-picker.tsx",
+        "line": 42
+      }
+    }
+  ]
+}
