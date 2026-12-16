@@ -10,7 +10,8 @@ export {};
 
 (() => {
   const measurementId = "G-Z6KZJDZFS6";
-  if (!window.MRConsent) return;
+  if (location.origin !== "https://ntustray.github.io" || !window.MRConsent)
+    return;
   window.MRConsent.mountSite(
     "react-datetime-range-picker",
     measurementId,
