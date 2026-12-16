@@ -7,6 +7,7 @@ import tseslint from "typescript-eslint";
 export default tseslint.config(
   {
     ignores: [
+      "demo/public/mr-consent-0.1.3.js",
       "**/coverage/**",
       "**/dist/**",
       "**/playwright-report/**",
