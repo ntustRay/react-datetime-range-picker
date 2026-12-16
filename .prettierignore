@@ -8,3 +8,4 @@ test-results
 visual/snapshots
 
 .codegraph/
+demo/public/mr-consent-0.1.3.js
