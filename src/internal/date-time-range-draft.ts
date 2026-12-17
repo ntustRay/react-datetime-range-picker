@@ -141,14 +141,14 @@ function synchronizeValue(
 ): DateTimeRangeDraftState {
   return {
     value,
-    start: {
-      ...state.start,
-      text: safelyFormatTimestamp(value.startTimestamp, context),
-    },
-    end: {
-      ...state.end,
-      text: safelyFormatTimestamp(value.endTimestamp, context),
-    },
+    start:
+      state.start.error === null
+        ? createField(value.startTimestamp, context)
+        : state.start,
+    end:
+      state.end.error === null
+        ? createField(value.endTimestamp, context)
+        : state.end,
   };
 }
 

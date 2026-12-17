@@ -92,6 +92,8 @@ export interface DateTimeRangePreset {
 ```
 
 The default constraints are all `null`; the default step for each unit is `1`.
+Steps must be positive safe integers. Both validation and the time columns use
+the default for any invalid step, including zero and fractional increments.
 Calendar, text input, and time-zone selection are enabled by default. At least
 one of `calendar` or `textInput` must remain enabled. Presets are evaluated when
 activated, not during render.

@@ -92,8 +92,19 @@ export function useDateTimeRangeDraft(
     [options.hourCycle, options.precision, options.timezone],
   );
 
+  const previousReset = useRef(reset);
   useEffect(() => {
-    reset({ startTimestamp, endTimestamp });
+    // A controlled echo must not discard the other field's pending text or DST choice.
+    const current = stateRef.current.value;
+    const formatChanged = previousReset.current !== reset;
+    previousReset.current = reset;
+    if (
+      formatChanged ||
+      current.startTimestamp !== startTimestamp ||
+      current.endTimestamp !== endTimestamp
+    ) {
+      reset({ startTimestamp, endTimestamp });
+    }
   }, [endTimestamp, reset, startTimestamp]);
 
   const validation = validateDateTimeRangeDraft(state, {

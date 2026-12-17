@@ -149,7 +149,12 @@ export function DateTimeRangePicker(
 
   useEffect(() => {
     return () => clearAllDebounces();
-  }, [clearAllDebounces]);
+  }, [
+    clearAllDebounces,
+    resetDraft,
+    controlledValue.startTimestamp,
+    controlledValue.endTimestamp,
+  ]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -175,7 +180,9 @@ export function DateTimeRangePicker(
   const endDisabled =
     configuration.disabled || draft.value.startTimestamp === null;
   const inputReadOnly =
-    configuration.readOnly || !configuration.textInputEnabled;
+    configuration.readOnly ||
+    !configuration.textInputEnabled ||
+    draft.validation.errors.some((item) => item.code === "invalid-timezone");
 
   return (
     <div

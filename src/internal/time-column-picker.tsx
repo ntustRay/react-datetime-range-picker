@@ -1,6 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 
-import { isUnitVisible } from "./precision.js";
+import { isUnitVisible, normalizeTimeStep } from "./precision.js";
 import { getTestId } from "./test-id.js";
 import { formatTimezoneOffset, getLocalDateTime } from "./timezone.js";
 import type { DateTimeRangeDraftTarget } from "./date-time-range-draft.js";
@@ -50,7 +50,8 @@ function createNumericOptions(
   start = 0,
 ): TimeColumnOption[] {
   const options: TimeColumnOption[] = [];
-  for (let value = start; value < limit; value += step) {
+  const increment = normalizeTimeStep(step);
+  for (let value = start; value < limit; value += increment) {
     options.push({
       value,
       label: String(value).padStart(length, "0"),
@@ -60,6 +61,7 @@ function createNumericOptions(
 }
 
 function TimeColumn(props: TimeColumnProps): React.JSX.Element {
+  const columnId = useId();
   const listRef = useRef<HTMLDivElement>(null);
   const scrollbarRef = useRef<HTMLDivElement>(null);
   const scrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -144,6 +146,12 @@ function TimeColumn(props: TimeColumnProps): React.JSX.Element {
         <div
           ref={listRef}
           role="listbox"
+          aria-activedescendant={
+            !props.disabled &&
+            props.options[selectedIndex]?.value === props.value
+              ? `${columnId}-${props.value}`
+              : undefined
+          }
           aria-label={props.label}
           aria-disabled={props.disabled}
           tabIndex={props.disabled ? -1 : 0}
@@ -184,6 +192,7 @@ function TimeColumn(props: TimeColumnProps): React.JSX.Element {
               key={option.value}
               type="button"
               role="option"
+              id={`${columnId}-${option.value}`}
               aria-selected={option.value === props.value}
               tabIndex={-1}
               disabled={props.disabled}

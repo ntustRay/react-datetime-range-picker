@@ -1,4 +1,5 @@
 import { getLocalDateTime, validateTimezone } from "./timezone.js";
+import { normalizeTimeStep } from "./precision.js";
 import type {
   DateTimeRangeConstraints,
   DateTimeRangeSteps,
@@ -58,13 +59,13 @@ function validateTimestampSteps(
   errors: DateTimeRangeValidationError[],
 ): void {
   const local = getLocalDateTime(timestamp, timezone);
-  if (local.minute % steps.minute !== 0) {
+  if (local.minute % normalizeTimeStep(steps.minute) !== 0) {
     errors.push(error("minute-step-mismatch", target));
   }
-  if (local.second % steps.second !== 0) {
+  if (local.second % normalizeTimeStep(steps.second) !== 0) {
     errors.push(error("second-step-mismatch", target));
   }
-  if (local.millisecond % steps.millisecond !== 0) {
+  if (local.millisecond % normalizeTimeStep(steps.millisecond) !== 0) {
     errors.push(error("millisecond-step-mismatch", target));
   }
 }

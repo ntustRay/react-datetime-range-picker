@@ -80,9 +80,12 @@ function RangeInput(input: RangeInputProps): React.JSX.Element {
       onChange={(event) =>
         input.props.onChange(input.target, event.currentTarget.value)
       }
-      onBlur={() => input.props.onCommit(input.target)}
+      onBlur={() => {
+        if (!input.props.readOnly) input.props.onCommit(input.target);
+      }}
       onKeyDown={(event) => {
-        if (event.key === "Enter") input.props.onCommit(input.target);
+        if (!input.props.readOnly && event.key === "Enter")
+          input.props.onCommit(input.target);
       }}
     />
   );
