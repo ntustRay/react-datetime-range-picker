@@ -635,28 +635,22 @@ const LOCALE_TEXT: Record<BuiltInLocale, TranslatedLocaleText> = {
 };
 
 function resolveBuiltInLocale(locale: string): BuiltInLocale {
-  const normalized = locale.toLowerCase();
-  if (
-    normalized === "zh-tw" ||
-    normalized === "zh-hk" ||
-    normalized === "zh-mo" ||
-    normalized.startsWith("zh-hant")
-  )
-    return "zh-TW";
-  if (
-    normalized === "zh" ||
-    normalized === "zh-cn" ||
-    normalized === "zh-sg" ||
-    normalized.startsWith("zh-hans")
-  )
-    return "zh-CN";
-  if (normalized.startsWith("ja")) return "ja-JP";
-  if (normalized.startsWith("ko")) return "ko-KR";
-  if (normalized.startsWith("es")) return "es-ES";
-  if (normalized.startsWith("fr")) return "fr-FR";
-  if (normalized.startsWith("de")) return "de-DE";
-  if (normalized.startsWith("pt")) return "pt-BR";
-  if (normalized.startsWith("ru")) return "ru-RU";
+  const [language, scriptOrRegion] = locale.toLowerCase().split("-");
+  if (language === "zh") {
+    return scriptOrRegion === "tw" ||
+      scriptOrRegion === "hk" ||
+      scriptOrRegion === "mo" ||
+      scriptOrRegion === "hant"
+      ? "zh-TW"
+      : "zh-CN";
+  }
+  if (language === "ja") return "ja-JP";
+  if (language === "ko") return "ko-KR";
+  if (language === "es") return "es-ES";
+  if (language === "fr") return "fr-FR";
+  if (language === "de") return "de-DE";
+  if (language === "pt") return "pt-BR";
+  if (language === "ru") return "ru-RU";
   return "en-US";
 }
 

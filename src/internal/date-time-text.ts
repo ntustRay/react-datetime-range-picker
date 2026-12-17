@@ -157,8 +157,8 @@ export function parseEditableDateTime(
     month: Number(match[2] ?? 1),
     day: Number(match[3] ?? 1),
     hour,
-    minute: Number(match[5] ?? 0),
-    second: Number(match[6] ?? 0),
+    minute: isUnitVisible("minute", precision) ? Number(match[5]) : 0,
+    second: isUnitVisible("second", precision) ? Number(match[6]) : 0,
     millisecond: precision === "millisecond" ? Number(match[7] ?? 0) : 0,
   };
   if (

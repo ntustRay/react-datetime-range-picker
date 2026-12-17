@@ -11,6 +11,17 @@ and known limitations from the pre-release audit.
 
 ## Unreleased
 
+## 0.2.4 - 2026-12-18
+
+### Fixed
+
+- Keep invalid input visible when the other end of a controlled range changes.
+- Display a recoverable timezone error and expose the selected time option to
+  assistive technology.
+- Prevent unbounded option generation for zero, negative or fractional steps.
+- Parse 12-hour text at hour and minute precision and match Chinese language
+  tags with Unicode extensions.
+
 ## 0.2.3 - 2026-12-03
 
 - Use shared button, input and dialog styles across the calendar, time selector and range fields.

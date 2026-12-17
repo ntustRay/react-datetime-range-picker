@@ -51,7 +51,12 @@ export function PickerPopover(props: PickerPopoverProps): React.JSX.Element {
   );
   const canContinue =
     props.draft.value.startTimestamp !== null && !startHasBlockingError;
-  const timeEnabled = isUnitVisible("hour", configuration.precision);
+  const invalidTimezone = props.draft.validation.errors.some(
+    (item) => item.code === "invalid-timezone",
+  );
+  const calendarEnabled = !invalidTimezone && configuration.calendarEnabled;
+  const timeEnabled =
+    !invalidTimezone && isUnitVisible("hour", configuration.precision);
 
   return (
     <div
@@ -63,12 +68,12 @@ export function PickerPopover(props: PickerPopoverProps): React.JSX.Element {
       tabIndex={-1}
       data-target={props.activeTarget}
       data-popover-mode={configuration.popoverMode}
-      data-calendar-enabled={configuration.calendarEnabled}
+      data-calendar-enabled={calendarEnabled}
       data-time-enabled={timeEnabled}
       data-testid={getTestId(configuration.testIds.popover, "dtrp-popover")}
     >
       <div className="dtrp-picker-body">
-        {configuration.calendarEnabled ? (
+        {calendarEnabled ? (
           <CalendarView
             value={props.draft.value}
             target={props.activeTarget}
@@ -125,6 +130,7 @@ export function PickerPopover(props: PickerPopoverProps): React.JSX.Element {
             <button
               className="mc-button"
               key={preset.id}
+              disabled={invalidTimezone}
               type="button"
               data-testid={getTestId(
                 configuration.testIds.preset?.(preset.id),
@@ -216,9 +222,12 @@ export function PickerPopover(props: PickerPopoverProps): React.JSX.Element {
                 "dtrp-timezone",
               )}
               value={configuration.timezone}
-              aria-invalid={invalidTimezoneOptions.includes(
-                configuration.timezone,
-              )}
+              aria-invalid={invalidTimezone}
+              aria-describedby={
+                invalidTimezone
+                  ? `${props.dialog.id}-timezone-invalid-timezone-error`
+                  : undefined
+              }
               onChange={(event) => {
                 const nextTimezone = event.currentTarget.value;
                 try {
@@ -229,6 +238,14 @@ export function PickerPopover(props: PickerPopoverProps): React.JSX.Element {
                 }
               }}
             >
+              {invalidTimezone &&
+              !configuration.timezoneOptions.includes(
+                configuration.timezone,
+              ) ? (
+                <option disabled value={configuration.timezone}>
+                  {configuration.timezone}
+                </option>
+              ) : null}
               {configuration.timezoneOptions.map((option) => (
                 <option
                   key={option}

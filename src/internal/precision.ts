@@ -14,6 +14,10 @@ export function isUnitVisible(unit: Precision, precision: Precision): boolean {
   return PRECISION_UNITS.indexOf(unit) <= PRECISION_UNITS.indexOf(precision);
 }
 
+export function normalizeTimeStep(step: number): number {
+  return Number.isSafeInteger(step) && step > 0 ? step : 1;
+}
+
 export function isUnitBelowPrecision(
   unit: Precision,
   precision: Precision,

@@ -171,6 +171,10 @@ describe("DateTimeRangePicker", () => {
 
   test.each([
     ["zh-Hant-HK", "開啟日曆"],
+    ["zh-TW-u-nu-latn", "開啟日曆"],
+    ["zh-HK-u-ca-gregory", "開啟日曆"],
+    ["zh-CN-u-nu-latn", "打开日历"],
+    ["kok-IN", "Open calendar"],
     ["zh-Hans-SG", "打开日历"],
     ["ja", "カレンダーを開く"],
     ["ko", "달력 열기"],
@@ -282,6 +286,138 @@ describe("DateTimeRangePicker", () => {
     expect(start.getAttribute("aria-invalid")).toBe("true");
     expect(onChange).not.toHaveBeenCalled();
   });
+
+  test.each([
+    ["Start", "End", "2026/08/09 14:00:00"],
+    ["End", "Start", "2026/08/09 11:00:00"],
+  ] as const)(
+    "preserves invalid %s text when controlled %s changes",
+    (first, second, text) => {
+      function ControlledPicker(): React.JSX.Element {
+        const [value, setValue] = useState(COMPLETE_RANGE);
+        return (
+          <DateTimeRangePicker
+            value={value}
+            onChange={setValue}
+            onCommit={vi.fn()}
+          />
+        );
+      }
+      render(<ControlledPicker />);
+      const invalid = screen.getByRole("textbox", { name: first });
+      const valid = screen.getByRole("textbox", { name: second });
+      fireEvent.focus(invalid);
+      fireEvent.change(invalid, { target: { value: "2026/08/" } });
+      fireEvent.blur(invalid);
+      fireEvent.focus(valid);
+      fireEvent.change(valid, { target: { value: text } });
+      fireEvent.blur(valid);
+
+      expect(valid.getAttribute("value")).toBe(text);
+      expect(invalid.getAttribute("value")).toBe("2026/08/");
+      expect(invalid.getAttribute("aria-invalid")).toBe("true");
+      expect(screen.getByTestId("dtrp-validation").textContent).toContain(
+        "Enter a valid date and time.",
+      );
+      if (second === "End") {
+        expect(
+          screen
+            .getByRole("button", { name: "Apply" })
+            .hasAttribute("disabled"),
+        ).toBe(true);
+      }
+    },
+  );
+
+  test("an external value clears stale text and validation", () => {
+    const props = { onChange: vi.fn(), onCommit: vi.fn() };
+    const { rerender } = render(
+      <DateTimeRangePicker {...props} value={COMPLETE_RANGE} />,
+    );
+    const start = screen.getByRole("textbox", { name: "Start" });
+    fireEvent.focus(start);
+    fireEvent.change(start, { target: { value: "2026/08/" } });
+    fireEvent.blur(start);
+    rerender(
+      <DateTimeRangePicker
+        {...props}
+        value={{ ...COMPLETE_RANGE, startTimestamp: 0 }}
+      />,
+    );
+    expect(start.getAttribute("value")).toBe("1970/01/01 00:00:00");
+    expect(start.hasAttribute("aria-invalid")).toBe(false);
+  });
+
+  test("invalid timezones keep the selector accessible and allow recovery", () => {
+    const props = {
+      value: COMPLETE_RANGE,
+      timezoneOptions: ["UTC", "Asia/Taipei"],
+      onChange: vi.fn(),
+      onCommit: vi.fn(),
+      onTimezoneChange: vi.fn(),
+    };
+    const { rerender } = render(
+      <DateTimeRangePicker {...props} timezone="Invalid/Zone" />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Open calendar" }));
+    const selector = screen.getByTestId("dtrp-timezone");
+    expect(selector.getAttribute("aria-invalid")).toBe("true");
+    const id = selector.getAttribute("aria-describedby");
+    expect(document.getElementById(id ?? "")?.textContent).toContain("IANA");
+    expect(screen.queryByRole("grid")).toBeNull();
+    fireEvent.change(selector, { target: { value: "UTC" } });
+    expect(props.onTimezoneChange).toHaveBeenCalledWith("UTC");
+    rerender(<DateTimeRangePicker {...props} timezone="UTC" />);
+    expect(selector.hasAttribute("aria-describedby")).toBe(false);
+    expect(screen.getAllByRole("grid").length).toBeGreaterThan(0);
+  });
+
+  test("invalid steps fall back to one and expose the active option", () => {
+    render(
+      <DateTimeRangePicker
+        value={COMPLETE_RANGE}
+        steps={{ minute: 0, second: -1, millisecond: 0.1 }}
+        onChange={vi.fn()}
+        onCommit={vi.fn()}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Open calendar" }));
+    for (const unit of ["minute", "second"]) {
+      const list = screen.getByTestId(`dtrp-${unit}-column`);
+      expect(list.querySelectorAll('[role="option"]')).toHaveLength(60);
+      const selected = list.querySelector('[aria-selected="true"]');
+      expect(selected?.textContent).toBe(unit === "minute" ? "34" : "56");
+      expect(list.getAttribute("aria-activedescendant")).toBe(selected?.id);
+    }
+    expect(screen.getByTestId("dtrp-validation").textContent).toBe("");
+  });
+
+  test.each([
+    ["hour", "2026/08/09 12 PM", Date.UTC(2026, 7, 9, 12)],
+    ["minute", "2026/08/09 12:34 AM", Date.UTC(2026, 7, 9, 0, 34)],
+  ] as const)(
+    "accepts 12-hour input at %s precision",
+    (precision, text, timestamp) => {
+      const onChange = vi.fn();
+      render(
+        <DateTimeRangePicker
+          value={COMPLETE_RANGE}
+          hourCycle="h12"
+          precision={precision}
+          onChange={onChange}
+          onCommit={vi.fn()}
+        />,
+      );
+      const start = screen.getByRole("textbox", { name: "Start" });
+      fireEvent.focus(start);
+      fireEvent.change(start, { target: { value: text } });
+      fireEvent.blur(start);
+      expect(onChange).toHaveBeenLastCalledWith({
+        ...COMPLETE_RANGE,
+        startTimestamp: timestamp,
+      });
+    },
+  );
 
   test("validation announcements remain mounted before errors appear", () => {
     render(
